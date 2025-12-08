@@ -32,7 +32,8 @@ func _ready():
 	if Engine.is_editor_hint():
 		print("Grass positions loaded: ", grass_positions.size())
 		_update_multimesh_from_saved_positions()
-
+		notify_property_list_changed()
+		
 func _update_multimesh_from_saved_positions():
 	if multi_mesh and multi_mesh.multimesh:
 		multi_mesh.multimesh.instance_count = grass_positions.size()
@@ -74,6 +75,8 @@ func _process(delta):
 		if not escape_was_pressed:
 			painting_mode = false
 			escape_was_pressed = true
+			if Engine.is_editor_hint():
+				notify_property_list_changed()
 	else:
 		escape_was_pressed = false
 	
@@ -164,6 +167,9 @@ func _place_grass():
 		multi_mesh.multimesh.set_instance_transform(i, transform)
 	
 	print("Grass placed with normal alignment. Total: ", grass_positions.size())
+	
+	if Engine.is_editor_hint():
+		notify_property_list_changed()
 
 func _clear_grass(value):
 	if value and Engine.is_editor_hint():
@@ -175,6 +181,7 @@ func _clear_grass(value):
 			multi_mesh.multimesh.instance_count = 0
 		clear_grass = false
 		print("All grass cleared!")
+		notify_property_list_changed()
 
 func _delete_last_grass(value):
 	if value and Engine.is_editor_hint():
@@ -226,6 +233,7 @@ func _delete_last_grass(value):
 			print("No grass to delete!")
 		
 		delete_last = false
+		notify_property_list_changed()
 
 func _randomize_scales(value):
 	if value and Engine.is_editor_hint() and multi_mesh and multi_mesh.multimesh:
@@ -264,6 +272,7 @@ func _randomize_scales(value):
 		
 		randomize_scales_button = false
 		print("Randomized scales for ", grass_positions.size(), " grass instances!")
+		notify_property_list_changed()
 
 func _randomize_rotation(value):
 	if value and Engine.is_editor_hint() and multi_mesh and multi_mesh.multimesh:
@@ -301,6 +310,4 @@ func _randomize_rotation(value):
 		
 		randomize_rotation_button = false
 		print("Randomized Y-rotation for ", grass_positions.size(), " grass instances!")
-
-
-
+		notify_property_list_changed()
