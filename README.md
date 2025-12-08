@@ -20,4 +20,4 @@ Quick Start :
 
 3. Add a GrassPainter node to your scene and start painting!
 
-Watch this video - 
+Watch this video - https://youtu.be/f_qeD5uOwk0
